@@ -3,10 +3,11 @@
 import { motion } from 'framer-motion'
 import { ArrowDown, Download, FileText, FolderGit2, Sparkles } from 'lucide-react'
 import Image from 'next/image'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 import { NeuralBackground } from '@/components/neural-background'
 import { TypingText } from '@/components/typing-text'
 import { SOCIALS } from '@/lib/data'
+import { cn } from '@/lib/utils'
 
 export function Hero() {
   return (
@@ -73,28 +74,32 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.4 }}
             className="mt-8 flex flex-wrap items-center justify-center gap-3 md:justify-start"
           >
-            <Button
-              asChild
-              size="lg"
-              className="animated-gradient bg-gradient-to-r from-brand via-brand-indigo to-brand-purple text-white hover:opacity-90"
+            <a
+              href="/resume"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonVariants({ size: 'lg' }),
+                'h-11 px-6 text-sm animated-gradient bg-gradient-to-r from-brand via-brand-indigo to-brand-purple text-white hover:opacity-90',
+              )}
             >
-              <a href="/resume" target="_blank" rel="noopener noreferrer">
-                <Download className="mr-2 h-4 w-4" />
-                Download Resume
-              </a>
-            </Button>
-            <Button asChild size="lg" variant="secondary">
-              <a href="#projects">
-                <FolderGit2 className="mr-2 h-4 w-4" />
-                View Projects
-              </a>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <a href="#contact">
-                <FileText className="mr-2 h-4 w-4" />
-                Contact Me
-              </a>
-            </Button>
+              <Download className="mr-2 h-4 w-4" />
+              Download Resume
+            </a>
+            <a
+              href="#projects"
+              className={cn(buttonVariants({ size: 'lg', variant: 'secondary' }), 'h-11 px-6 text-sm')}
+            >
+              <FolderGit2 className="mr-2 h-4 w-4" />
+              View Projects
+            </a>
+            <a
+              href="#contact"
+              className={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'h-11 px-6 text-sm')}
+            >
+              <FileText className="mr-2 h-4 w-4" />
+              Contact Me
+            </a>
           </motion.div>
 
           <motion.div

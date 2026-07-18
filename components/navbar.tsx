@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { NAV_LINKS } from '@/lib/data'
 import { cn } from '@/lib/utils'
@@ -93,13 +93,15 @@ export function Navbar() {
 
         <div className="flex items-center gap-1">
           <ThemeToggle />
-          <Button
-            asChild
-            size="sm"
-            className="hidden animated-gradient bg-gradient-to-r from-brand via-brand-indigo to-brand-purple text-white hover:opacity-90 sm:inline-flex"
+          <a
+            href="#contact"
+            className={cn(
+              buttonVariants({ size: 'sm' }),
+              'hidden animated-gradient bg-gradient-to-r from-brand via-brand-indigo to-brand-purple text-white hover:opacity-90 sm:inline-flex',
+            )}
           >
-            <a href="#contact">Let&apos;s Talk</a>
-          </Button>
+            Let&apos;s Talk
+          </a>
           <Button
             variant="ghost"
             size="icon"
