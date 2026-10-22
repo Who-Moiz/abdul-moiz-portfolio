@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { Download, ExternalLink } from 'lucide-react'
 
 const RESUME_URL = '/Abdul_Moiz_Resume.pdf'
 
@@ -10,27 +9,6 @@ export default function ResumePage() {
         <Link href="/" className="text-sm text-neutral-500 hover:text-neutral-900">
           ← Back to portfolio
         </Link>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <a
-            href={RESUME_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-400 hover:bg-neutral-50"
-          >
-            <ExternalLink className="h-4 w-4" />
-            Open PDF
-          </a>
-
-          <a
-            href={RESUME_URL}
-            download
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
-          >
-            <Download className="h-4 w-4" />
-            Download PDF
-          </a>
-        </div>
       </div>
     </main>
   )
