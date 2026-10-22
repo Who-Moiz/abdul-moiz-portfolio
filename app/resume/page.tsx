@@ -16,7 +16,7 @@ export default function ResumePage() {
             href={RESUME_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-300 hover:bg-neutral-50"
+            className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-400 hover:bg-neutral-50"
           >
             <ExternalLink className="h-4 w-4" />
             Open PDF
@@ -31,14 +31,6 @@ export default function ResumePage() {
             Download PDF
           </a>
         </div>
-      </div>
-
-      <div className="overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 shadow-sm">
-        <iframe
-          src={RESUME_URL}
-          title="Abdul Moiz Resume"
-          className="h-[calc(100vh-8rem)] w-full min-h-[700px] border-0"
-        />
       </div>
     </main>
   )
