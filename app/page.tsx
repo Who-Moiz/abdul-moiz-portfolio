@@ -1,31 +1,27 @@
 import { Navbar } from '@/components/navbar'
-import { LoadingScreen } from '@/components/loading-screen'
-import { ScrollToTop } from '@/components/scroll-to-top'
 import { Footer } from '@/components/footer'
+import { ScrollToTop } from '@/components/scroll-to-top'
 import { Hero } from '@/components/sections/hero'
 import { About } from '@/components/sections/about'
 import { Skills } from '@/components/sections/skills'
 import { Projects } from '@/components/sections/projects'
-import { Services } from '@/components/sections/services'
+import { Research } from '@/components/sections/research'
 import { Experience } from '@/components/sections/experience'
 import { Certifications } from '@/components/sections/certifications'
-import { Blog } from '@/components/sections/blog'
 import { Contact } from '@/components/sections/contact'
 
 export default function Page() {
   return (
     <>
-      <LoadingScreen />
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
         <About />
         <Skills />
         <Projects />
-        <Services />
+        <Research />
         <Experience />
         <Certifications />
-        <Blog />
         <Contact />
       </main>
       <Footer />

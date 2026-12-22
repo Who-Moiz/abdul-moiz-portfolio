@@ -1,109 +1,111 @@
 'use client'
 
-import {
-  Brain,
-  Cpu,
-  GraduationCap,
-  Lightbulb,
-  ScanEye,
-  Sparkles,
-} from 'lucide-react'
+import { Brain, Code2, Cpu, GraduationCap, Lightbulb, ScanEye, Sparkles } from 'lucide-react'
 import { Reveal, SectionHeading } from '@/components/reveal'
-import { Card } from '@/components/ui/card'
+import { EDUCATION } from '@/lib/data'
 
 const focusAreas = [
-  { icon: Brain, label: 'Machine Learning' },
-  { icon: Cpu, label: 'Deep Learning' },
-  { icon: Sparkles, label: 'Generative AI' },
+  { icon: Brain, label: 'Artificial Intelligence' },
+  { icon: Cpu, label: 'Machine Learning' },
   { icon: ScanEye, label: 'Computer Vision' },
-  { icon: Lightbulb, label: 'NLP' },
+  { icon: Sparkles, label: 'Deep Learning' },
+  { icon: Lightbulb, label: 'NLP & Generative AI' },
+  { icon: Code2, label: 'Software Development' },
 ]
 
 export function About() {
+  const edu = EDUCATION[0]
+
   return (
-    <section id="about" className="relative py-24">
+    <section id="about" className="relative bg-background py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="About Me"
           title="Turning curiosity into intelligent systems"
+          description="Grounded in computer science fundamentals and driven by hands-on experimentation across modern AI domains."
         />
 
-        <div className="grid gap-8 lg:grid-cols-5">
-          <Reveal className="lg:col-span-3">
-            <Card className="gradient-border h-full border-border bg-card/60 p-7">
-              <p className="leading-relaxed text-muted-foreground">
-                I am a{' '}
-                <span className="font-medium text-foreground">
-                  BS Artificial Intelligence
-                </span>{' '}
-                student at the University of Management and Technology (UMT),
-                Lahore, where I have successfully completed 6 semesters and am on
-                track to graduate in 2027. My passion sits at the intersection of{' '}
-                <span className="font-medium text-foreground">
-                  Machine Learning, Deep Learning, NLP, Computer Vision, and
-                  Generative AI
-                </span>
-                .
-              </p>
-              <p className="mt-4 leading-relaxed text-muted-foreground">
-                I love learning through real-world AI projects — building,
-                breaking, and refining models until ideas become intelligent
-                applications. I am especially interested in AI research and
-                intelligent automation, and I am constantly exploring the latest
-                tools and techniques shaping the future of the field.
-              </p>
+        <div className="grid gap-6 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
+            <div className="card-lift flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8">
+              <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
+                <p>
+                  I&apos;m <strong className="font-semibold text-foreground">Abdul Moiz</strong>, a{' '}
+                  <strong className="font-semibold text-foreground">BS Artificial Intelligence</strong>{' '}
+                  student at the University of Management and Technology (UMT), Lahore, with 6 of 8 semesters completed and expected graduation in 2027.
+                </p>
+                <p>
+                  My work focuses on building practical applications across{' '}
+                  <strong className="font-semibold text-foreground">
+                    Machine Learning, Deep Learning, Computer Vision, NLP, and Generative AI
+                  </strong>
+                  . From fine-tuning object detectors on aerial drone imagery to designing RNN/LSTM handwriting synthesis pipelines and automated media workflows, I enjoy taking models from experimentation to usable software.
+                </p>
+              </div>
 
               <div className="mt-7 flex flex-wrap gap-2.5">
                 {focusAreas.map((area) => (
                   <span
                     key={area.label}
-                    className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-3.5 py-1.5 text-sm font-medium"
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3.5 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-accent-blue/40"
                   >
-                    <area.icon className="h-4 w-4 text-brand-indigo" />
+                    <area.icon className="h-4 w-4 text-accent-blue" />
                     {area.label}
                   </span>
                 ))}
               </div>
-            </Card>
+            </div>
           </Reveal>
 
-          <Reveal delay={1} className="lg:col-span-2">
-            <Card className="gradient-border relative h-full overflow-hidden border-border bg-card/60 p-7">
-              <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand-indigo/20 blur-3xl" />
-              <div className="flex items-center gap-3">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand via-brand-indigo to-brand-purple text-white">
-                  <GraduationCap className="h-6 w-6" />
-                </span>
-                <div>
-                  <h3 className="font-semibold">Education</h3>
-                  <p className="text-sm text-muted-foreground">Current Degree</p>
-                </div>
-              </div>
+          <Reveal delay={1} className="lg:col-span-5">
+            <div className="card-lift relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8">
+              <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-accent-teal/10 blur-2xl" />
 
-              <div className="mt-6 space-y-1">
-                <p className="text-lg font-semibold">BS Artificial Intelligence</p>
-                <p className="text-sm text-muted-foreground">
-                  University of Management and Technology (UMT)
+              <div>
+                <div className="flex items-center gap-3.5">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-sm">
+                    <GraduationCap className="h-6 w-6" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-accent-blue">
+                      Education
+                    </p>
+                    <h3 className="text-lg font-bold text-foreground">
+                      {edu.degree}
+                    </h3>
+                  </div>
+                </div>
+
+                <p className="mt-5 text-sm font-medium text-foreground">
+                  {edu.institution}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {edu.details}
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between rounded-xl border border-border bg-secondary/40 px-4 py-3">
-                <span className="text-sm font-medium">2023 – 2027</span>
-                <span className="rounded-full bg-brand-indigo/15 px-3 py-1 text-xs font-medium text-brand-indigo">
-                  Expected
-                </span>
-              </div>
+              <div className="mt-6 space-y-3">
+                <div className="flex items-center justify-between rounded-xl border border-border bg-background px-4 py-3 text-sm">
+                  <span className="font-semibold text-foreground">{edu.period}</span>
+                  <span className="rounded-full bg-accent-teal/15 px-2.5 py-0.5 text-xs font-semibold text-teal-800">
+                    {edu.status}
+                  </span>
+                </div>
 
-              <div className="mt-4 rounded-xl border border-border bg-secondary/40 px-4 py-3">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground">Semesters Completed</span>
-                  <span className="font-medium">6 / 8</span>
-                </div>
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-border">
-                  <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-brand via-brand-indigo to-brand-purple" />
+                <div className="rounded-xl border border-border bg-background px-4 py-3">
+                  <div className="flex items-center justify-between text-xs font-medium">
+                    <span className="text-muted-foreground">Degree Progress</span>
+                    <span className="font-semibold text-foreground">6 / 8 Semesters</span>
+                  </div>
+                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-border">
+                    <div
+                      className="h-full rounded-full bg-brand-gradient transition-all duration-700"
+                      style={{ width: `${edu.progressPercent}%` }}
+                    />
+                  </div>
                 </div>
               </div>
-            </Card>
+            </div>
           </Reveal>
         </div>
       </div>

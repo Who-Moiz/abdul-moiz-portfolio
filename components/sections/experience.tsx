@@ -1,55 +1,110 @@
 'use client'
 
-import { Briefcase, CheckCircle2 } from 'lucide-react'
+import { Briefcase, CheckCircle2, GraduationCap } from 'lucide-react'
 import { Reveal, SectionHeading } from '@/components/reveal'
-import { Card } from '@/components/ui/card'
-import { EXPERIENCE } from '@/lib/data'
+import { EDUCATION, EXPERIENCE } from '@/lib/data'
 
 export function Experience() {
   return (
-    <section id="experience" className="relative py-24">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+    <section
+      id="experience"
+      className="relative bg-background py-20 sm:py-24"
+    >
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <SectionHeading
-          eyebrow="Experience"
-          title="Where I've worked"
-          description="Professional experience that sharpened my leadership, communication, and problem-solving skills."
+          eyebrow="Experience & Education"
+          title="Background & journey"
+          description="Academic foundation in Artificial Intelligence paired with practical operational and leadership experience."
         />
 
-        <div className="relative">
-          {/* timeline line */}
-          <div className="absolute left-4 top-2 bottom-2 w-px bg-gradient-to-b from-brand via-brand-indigo to-brand-purple md:left-1/2" />
-
-          {EXPERIENCE.map((exp, i) => (
-            <Reveal key={exp.company} delay={i}>
-              <div className="relative pl-12 md:pl-0">
-                <span className="absolute left-[9px] top-6 z-10 h-3.5 w-3.5 rounded-full border-2 border-background bg-gradient-to-br from-brand to-brand-purple md:left-1/2 md:-translate-x-1/2" />
-                <div className="md:ml-[calc(50%+2rem)]">
-                  <Card className="gradient-border border-border bg-card/60 p-6">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand/20 to-brand-purple/20 text-brand-indigo">
-                        <Briefcase className="h-5 w-5" />
-                      </span>
-                      <div>
-                        <h3 className="font-semibold">{exp.company}</h3>
-                        <p className="text-sm text-brand-indigo">{exp.role}</p>
-                      </div>
-                    </div>
-                    <ul className="mt-5 space-y-2.5">
-                      {exp.responsibilities.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2.5 text-sm text-muted-foreground"
-                        >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-indigo/80" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </Card>
+        <div className="grid gap-6 md:grid-cols-2">
+          {/* Experience column */}
+          <Reveal>
+            <div className="card-lift flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-7">
+              <div className="flex items-center gap-3">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-blue/10 text-accent-blue">
+                  <Briefcase className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-accent-blue">
+                    Experience
+                  </p>
+                  <h3 className="text-lg font-bold text-foreground">
+                    {EXPERIENCE[0].company}
+                  </h3>
                 </div>
               </div>
-            </Reveal>
-          ))}
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-background px-4 py-2.5 text-sm">
+                <span className="font-semibold text-foreground">
+                  {EXPERIENCE[0].role}
+                </span>
+                <span className="text-xs font-medium text-muted-foreground">
+                  {EXPERIENCE[0].period}
+                </span>
+              </div>
+
+              <ul className="mt-5 space-y-2.5">
+                {EXPERIENCE[0].responsibilities.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-teal" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+
+          {/* Education column */}
+          <Reveal delay={1}>
+            <div className="card-lift flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-7">
+              <div className="flex items-center gap-3">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-teal/15 text-teal-800">
+                  <GraduationCap className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
+                    Education
+                  </p>
+                  <h3 className="text-lg font-bold text-foreground">
+                    {EDUCATION[0].degree}
+                  </h3>
+                </div>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-background px-4 py-2.5 text-sm">
+                <span className="font-semibold text-foreground">
+                  {EDUCATION[0].period}
+                </span>
+                <span className="rounded-full bg-accent-teal/15 px-2.5 py-0.5 text-xs font-semibold text-teal-800">
+                  {EDUCATION[0].status}
+                </span>
+              </div>
+
+              <p className="mt-5 text-sm font-medium text-foreground">
+                {EDUCATION[0].institution}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {EDUCATION[0].details}
+              </p>
+
+              <div className="mt-auto pt-6">
+                <div className="flex items-center justify-between text-xs font-medium">
+                  <span className="text-muted-foreground">Academic Progress</span>
+                  <span className="font-semibold text-foreground">6 / 8 Semesters</span>
+                </div>
+                <div className="mt-2 h-2 overflow-hidden rounded-full bg-border">
+                  <div
+                    className="h-full rounded-full bg-brand-gradient"
+                    style={{ width: `${EDUCATION[0].progressPercent}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

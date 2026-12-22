@@ -1,170 +1,193 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ArrowDown, Download, FileText, FolderGit2, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, FileText, FolderGit2, Mail, Sparkles } from 'lucide-react'
 import Image from 'next/image'
-import { buttonVariants } from '@/components/ui/button'
-import { NeuralBackground } from '@/components/neural-background'
-import { TypingText } from '@/components/typing-text'
-import { SOCIALS } from '@/lib/data'
-import { cn } from '@/lib/utils'
+import { HIGHLIGHT_METRICS, SOCIALS } from '@/lib/data'
+import { withBasePath } from '@/lib/site'
+
+const container = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08, delayChildren: 0.05 },
+  },
+}
+
+const item = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
+  },
+}
 
 export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-16"
+      className="surface-navy relative flex min-h-[92vh] items-center overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20"
     >
-      <NeuralBackground />
-      {/* ambient glows */}
-      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-brand/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-10 h-96 w-96 rounded-full bg-brand-purple/20 blur-[120px]" />
+      {/* Subtle architectural grid & ambient gradient orbs */}
+      <div className="hero-grid-pattern pointer-events-none absolute inset-0 opacity-70" />
+      <div className="pointer-events-none absolute -left-24 top-16 h-80 w-80 rounded-full bg-accent-blue/20 blur-[100px] animate-float-alt" />
+      <div
+        className="pointer-events-none absolute -right-20 bottom-10 h-96 w-96 rounded-full bg-accent-teal/16 blur-[110px] animate-float-alt"
+        style={{ animationDelay: '-4s' }}
+      />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy to-transparent" />
 
-      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 md:grid-cols-2">
-        <div className="order-2 text-center md:order-1 md:text-left">
+      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left column: Intro */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-4 py-1.5 text-xs font-medium text-muted-foreground"
+            variants={container}
+            initial="hidden"
+            animate="visible"
+            className="order-2 text-center lg:order-1 lg:col-span-7 lg:text-left"
           >
-            <Sparkles className="h-3.5 w-3.5 text-brand-indigo" />
-            Available for AI collaborations & internships
-          </motion.div>
+            <motion.div variants={item} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-sm">
+              <span className="h-2 w-2 rounded-full bg-accent-teal" />
+              <span>Available for AI internships &amp; collaborations</span>
+            </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-6 text-balance text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
-          >
-            Hi, I&apos;m <span className="text-gradient">Abdul Moiz</span>
-          </motion.h1>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-4 min-h-[2rem] text-lg font-medium sm:text-xl"
-          >
-            <TypingText
-              phrases={[
-                'AI Enthusiast',
-                'Future Machine Learning Engineer',
-                'Deep Learning Explorer',
-              ]}
-            />
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="mx-auto mt-6 max-w-xl text-pretty leading-relaxed text-muted-foreground md:mx-0"
-          >
-            I am an Artificial Intelligence student passionate about Machine
-            Learning, Deep Learning, NLP, and Generative AI. I enjoy transforming
-            ideas into intelligent applications while continuously exploring modern
-            AI technologies.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3 md:justify-start"
-          >
-            <a
-              href="/resume"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(
-                buttonVariants({ size: 'lg' }),
-                'h-11 px-6 text-sm animated-gradient bg-gradient-to-r from-brand via-brand-indigo to-brand-purple text-white hover:opacity-90',
-              )}
+            <motion.h1
+              variants={item}
+              className="mt-6 text-balance text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl"
             >
-              <Download className="mr-2 h-4 w-4" />
-              Download Resume
-            </a>
-            <a
-              href="#projects"
-              className={cn(buttonVariants({ size: 'lg', variant: 'secondary' }), 'h-11 px-6 text-sm')}
-            >
-              <FolderGit2 className="mr-2 h-4 w-4" />
-              View Projects
-            </a>
-            <a
-              href="#contact"
-              className={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'h-11 px-6 text-sm')}
-            >
-              <FileText className="mr-2 h-4 w-4" />
-              Contact Me
-            </a>
-          </motion.div>
+              Abdul Moiz
+            </motion.h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5 }}
-            className="mt-8 flex items-center justify-center gap-3 md:justify-start"
-          >
-            {SOCIALS.map((social) => (
+            <motion.p
+              variants={item}
+              className="mt-3 text-xl font-semibold tracking-tight sm:text-2xl"
+            >
+              <span className="text-brand-gradient">
+                AI/ML Engineer &amp; AI Enthusiast
+              </span>
+            </motion.p>
+
+            <motion.p
+              variants={item}
+              className="mx-auto mt-5 max-w-xl text-pretty text-base leading-relaxed text-slate-300 sm:text-lg lg:mx-0"
+            >
+              Artificial Intelligence student at UMT Lahore focused on Machine
+              Learning, Deep Learning, Computer Vision, NLP, and Generative AI.
+              I build practical, research-informed software that turns ideas into
+              intelligent systems.
+            </motion.p>
+
+            <motion.div
+              variants={item}
+              className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+            >
               <a
-                key={social.label}
-                href={social.href}
+                href="#projects"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-brand-gradient px-6 text-sm font-semibold text-white shadow-lg shadow-accent-blue/20 transition-all hover:-translate-y-0.5 hover:brightness-110"
+              >
+                <FolderGit2 className="h-4 w-4" />
+                View Projects
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/8 px-6 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/14"
+              >
+                <Mail className="h-4 w-4" />
+                Contact Me
+              </a>
+              <a
+                href={withBasePath('/Abdul_Moiz_Resume.pdf')}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={social.label}
-                className="group flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card/50 text-muted-foreground transition-all hover:-translate-y-1 hover:border-brand-indigo hover:text-foreground"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-transparent px-4 text-sm font-medium text-slate-200 transition-colors hover:text-white"
               >
-                <social.icon className="h-5 w-5" />
+                <FileText className="h-4 w-4 text-accent-teal" />
+                Resume PDF
               </a>
-            ))}
+            </motion.div>
+
+            <motion.div
+              variants={item}
+              className="mt-8 flex items-center justify-center gap-2.5 lg:justify-start"
+            >
+              {SOCIALS.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={social.href.startsWith('http') ? '_blank' : undefined}
+                  rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  aria-label={social.label}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/6 text-slate-300 transition-all hover:-translate-y-0.5 hover:border-accent-teal/60 hover:bg-white/12 hover:text-white"
+                >
+                  <social.icon className="h-4.5 w-4.5" />
+                </a>
+              ))}
+            </motion.div>
+          </motion.div>
+
+          {/* Right column: Portrait */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 14 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="order-1 flex justify-center lg:order-2 lg:col-span-5"
+          >
+            <div className="relative animate-float-slow">
+              <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-tr from-accent-blue/30 via-transparent to-accent-teal/30 blur-2xl" />
+              <div className="relative h-64 w-64 overflow-hidden rounded-[2rem] border border-white/20 bg-navy-elevated p-2 shadow-2xl sm:h-76 sm:w-76 lg:h-84 lg:w-84">
+                <div className="relative h-full w-full overflow-hidden rounded-[1.5rem] bg-navy">
+                  <Image
+                    src={withBasePath('/abdul-moiz.png')}
+                    alt="Portrait of Abdul Moiz"
+                    width={420}
+                    height={420}
+                    priority
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              </div>
+
+              <div className="absolute -bottom-3 -left-3 hidden rounded-xl border border-white/15 bg-navy-elevated/95 px-3.5 py-2 shadow-xl backdrop-blur-md sm:flex sm:items-center sm:gap-2">
+                <Sparkles className="h-4 w-4 text-accent-teal" />
+                <span className="text-xs font-semibold text-white">Computer Vision &amp; DL</span>
+              </div>
+
+              <div className="absolute -right-3 top-6 hidden rounded-xl border border-white/15 bg-navy-elevated/95 px-3.5 py-2 shadow-xl backdrop-blur-md sm:block">
+                <span className="font-mono text-xs font-medium text-slate-200">@Who-Moiz</span>
+              </div>
+            </div>
           </motion.div>
         </div>
 
-        {/* Profile image */}
+        {/* Bottom quick stats bar */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="order-1 flex justify-center md:order-2"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
         >
-          <div className="animate-float relative">
-            <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-brand via-brand-indigo to-brand-purple opacity-30 blur-2xl" />
-            <div className="relative h-64 w-64 overflow-hidden rounded-full border-2 border-white/10 p-1.5 sm:h-72 sm:w-72 lg:h-80 lg:w-80">
-              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-brand via-brand-indigo to-brand-purple opacity-60" />
-              <Image
-                src="/abdul-moiz.png"
-                alt="Abdul Moiz"
-                width={360}
-                height={360}
-                priority
-                className="relative h-full w-full rounded-full object-cover"
-              />
+          {HIGHLIGHT_METRICS.map((metric) => (
+            <div
+              key={metric.label}
+              className="navy-card rounded-2xl px-4 py-3.5 text-center backdrop-blur-sm sm:px-5 sm:py-4 sm:text-left"
+            >
+              <p className="font-display text-lg font-bold text-white sm:text-xl">
+                {metric.value}
+              </p>
+              <p className="mt-0.5 text-xs text-slate-300 sm:text-sm">
+                {metric.label}
+              </p>
             </div>
-            <motion.span
-              className="absolute -right-2 top-8 rounded-full border border-border glass px-3 py-1.5 text-xs font-medium"
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 4, repeat: Infinity }}
-            >
-              Deep Learning
-            </motion.span>
-            <motion.span
-              className="absolute -left-4 bottom-12 rounded-full border border-border glass px-3 py-1.5 text-xs font-medium"
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 5, repeat: Infinity }}
-            >
-              Generative AI
-            </motion.span>
-          </div>
+          ))}
         </motion.div>
       </div>
 
       <a
         href="#about"
-        aria-label="Scroll to about"
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-muted-foreground transition-colors hover:text-foreground md:block"
+        aria-label="Scroll to About section"
+        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 text-slate-400 transition-colors hover:text-white lg:inline-flex"
       >
         <ArrowDown className="h-5 w-5 animate-bounce" />
       </a>

@@ -1,157 +1,137 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { Mail, MapPin, Phone, Send } from 'lucide-react'
+import { ArrowUpRight, FileText, Mail, MapPin, Phone } from 'lucide-react'
 import {
   GithubIcon,
   HuggingFaceIcon,
   LinkedinIcon,
 } from '@/components/brand-icons'
-import { useState, type FormEvent } from 'react'
-import { toast } from 'sonner'
 import { Reveal, SectionHeading } from '@/components/reveal'
-import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
 import { CONTACT } from '@/lib/data'
+import { withBasePath } from '@/lib/site'
 
-const infoItems = [
-  { icon: Mail, label: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
-  { icon: Phone, label: 'Phone', value: CONTACT.phone, href: `tel:${CONTACT.phone.replace(/\s/g, '')}` },
-  { icon: LinkedinIcon, label: 'LinkedIn', value: 'in/whomoiz', href: CONTACT.linkedin },
-  { icon: GithubIcon, label: 'GitHub', value: 'Who-Moiz', href: CONTACT.github },
-  { icon: HuggingFaceIcon, label: 'Hugging Face', value: 'Who-Moiz', href: CONTACT.huggingface },
-  { icon: MapPin, label: 'Location', value: CONTACT.location },
+const contactItems = [
+  {
+    icon: Mail,
+    label: 'Email',
+    value: CONTACT.email,
+    href: `mailto:${CONTACT.email}`,
+    external: false,
+  },
+  {
+    icon: GithubIcon,
+    label: 'GitHub',
+    value: 'github.com/Who-Moiz',
+    href: CONTACT.github,
+    external: true,
+  },
+  {
+    icon: LinkedinIcon,
+    label: 'LinkedIn',
+    value: 'linkedin.com/in/whomoiz',
+    href: CONTACT.linkedin,
+    external: true,
+  },
+  {
+    icon: HuggingFaceIcon,
+    label: 'Hugging Face',
+    value: 'huggingface.co/Who-Moiz',
+    href: CONTACT.huggingface,
+    external: true,
+  },
+  {
+    icon: Phone,
+    label: 'Phone',
+    value: CONTACT.phone,
+    href: `tel:${CONTACT.phone.replace(/\s/g, '')}`,
+    external: false,
+  },
+  {
+    icon: MapPin,
+    label: 'Location',
+    value: CONTACT.location,
+    href: null,
+    external: false,
+  },
 ]
 
 export function Contact() {
-  const [submitting, setSubmitting] = useState(false)
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setSubmitting(true)
-    const form = e.currentTarget
-    const data = new FormData(form)
-    const name = String(data.get('name') || '')
-    const email = String(data.get('email') || '')
-    const subject = String(data.get('subject') || '')
-    const message = String(data.get('message') || '')
-
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\n${message}`,
-    )
-    const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${body}`
-
-    setTimeout(() => {
-      window.location.href = mailto
-      toast.success('Opening your email client', {
-        description: "Thanks for reaching out — I'll get back to you soon!",
-      })
-      setSubmitting(false)
-      form.reset()
-    }, 600)
-  }
-
   return (
-    <section id="contact" className="relative py-24">
-      <div className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 h-72 -translate-y-1/2 bg-gradient-to-r from-transparent via-brand-indigo/5 to-transparent" />
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section
+      id="contact"
+      className="surface-navy relative overflow-hidden py-20 sm:py-24"
+    >
+      <div className="hero-grid-pattern pointer-events-none absolute inset-0 opacity-45" />
+      <div className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-accent-teal/15 blur-[110px]" />
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
+          tone="dark"
           eyebrow="Contact"
           title="Let's build something intelligent"
-          description="Have a project, opportunity, or idea? I'd love to hear from you."
+          description="Open to AI/ML internships, research collaborations, and software engineering opportunities. Reach out directly through any verified channel below."
         />
 
-        <div className="grid gap-8 lg:grid-cols-5">
-          <Reveal className="lg:col-span-2">
-            <div className="grid h-full gap-4">
-              {infoItems.map((item) => {
-                const content = (
-                  <Card className="gradient-border flex items-center gap-4 border-border bg-card/60 p-4 transition-transform hover:-translate-y-0.5">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand/20 to-brand-purple/20 text-brand-indigo">
-                      <item.icon className="h-5 w-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                        {item.label}
-                      </p>
-                      <p className="truncate text-sm font-medium">{item.value}</p>
-                    </div>
-                  </Card>
-                )
-                return item.href ? (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {contactItems.map((item, idx) => {
+            const inner = (
+              <div className="navy-card group flex h-full items-center gap-4 rounded-2xl p-5 backdrop-blur-sm transition-all duration-250 hover:-translate-y-0.5 hover:border-accent-teal/45 hover:bg-white/8">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-blue/18 text-accent-teal transition-colors group-hover:bg-brand-gradient group-hover:text-white">
+                  <item.icon className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
+                    {item.label}
+                  </p>
+                  <p className="mt-0.5 truncate text-sm font-semibold text-white">
+                    {item.value}
+                  </p>
+                </div>
+                {item.href && (
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-teal" />
+                )}
+              </div>
+            )
+
+            return (
+              <Reveal key={item.label} delay={idx}>
+                {item.href ? (
                   <a
-                    key={item.label}
                     href={item.href}
-                    target={item.href.startsWith('http') ? '_blank' : undefined}
-                    rel="noopener noreferrer"
+                    target={item.external ? '_blank' : undefined}
+                    rel={item.external ? 'noopener noreferrer' : undefined}
+                    className="block h-full"
                   >
-                    {content}
+                    {inner}
                   </a>
                 ) : (
-                  <div key={item.label}>{content}</div>
-                )
-              })}
-            </div>
-          </Reveal>
-
-          <Reveal delay={1} className="lg:col-span-3">
-            <Card className="gradient-border border-border bg-card/60 p-6 sm:p-8">
-              <form onSubmit={handleSubmit} className="grid gap-5">
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div className="grid gap-2">
-                    <Label htmlFor="name">Name</Label>
-                    <Input id="name" name="name" placeholder="Your name" required />
-                  </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      placeholder="you@example.com"
-                      required
-                    />
-                  </div>
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="subject">Subject</Label>
-                  <Input
-                    id="subject"
-                    name="subject"
-                    placeholder="What's this about?"
-                    required
-                  />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="message">Message</Label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    placeholder="Tell me a little about your idea..."
-                    rows={5}
-                    required
-                  />
-                </div>
-                <motion.div whileTap={{ scale: 0.98 }}>
-                  <Button
-                    type="submit"
-                    size="lg"
-                    disabled={submitting}
-                    className="w-full animated-gradient bg-gradient-to-r from-brand via-brand-indigo to-brand-purple text-white hover:opacity-90"
-                  >
-                    <Send className="mr-2 h-4 w-4" />
-                    {submitting ? 'Sending...' : 'Send Message'}
-                  </Button>
-                </motion.div>
-              </form>
-            </Card>
-          </Reveal>
+                  inner
+                )}
+              </Reveal>
+            )
+          })}
         </div>
+
+        <Reveal delay={2} className="mt-10">
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <a
+              href={`mailto:${CONTACT.email}`}
+              className="inline-flex h-12 items-center gap-2 rounded-xl bg-brand-gradient px-6 text-sm font-semibold text-white shadow-lg shadow-accent-blue/20 transition-all hover:-translate-y-0.5 hover:brightness-110"
+            >
+              <Mail className="h-4 w-4" />
+              Send an Email
+            </a>
+            <a
+              href={withBasePath('/Abdul_Moiz_Resume.pdf')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/20 bg-white/8 px-6 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/14"
+            >
+              <FileText className="h-4 w-4 text-accent-teal" />
+              Download Resume (PDF)
+            </a>
+          </div>
+        </Reveal>
       </div>
     </section>
   )
