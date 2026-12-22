@@ -19,7 +19,6 @@ export const NAV_LINKS = [
 
 export const CONTACT = {
   email: 'who.abdulmoiz@gmail.com',
-  phone: '',
   linkedin: 'https://www.linkedin.com/in/whomoiz/',
   github: 'https://github.com/Who-Moiz',
   huggingface: 'https://huggingface.co/Who-Moiz',

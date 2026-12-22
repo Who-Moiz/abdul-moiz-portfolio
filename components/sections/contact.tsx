@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowUpRight, FileText, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, FileText, Mail, MapPin } from 'lucide-react'
 import {
   GithubIcon,
   HuggingFaceIcon,
@@ -38,13 +38,6 @@ const contactItems = [
     value: 'huggingface.co/Who-Moiz',
     href: CONTACT.huggingface,
     external: true,
-  },
-  {
-    icon: Phone,
-    label: 'Phone',
-    value: CONTACT.phone,
-    href: `tel:${CONTACT.phone.replace(/\s/g, '')}`,
-    external: false,
   },
   {
     icon: MapPin,
